@@ -1,282 +1,230 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8fafc">
-  <link rel="canonical" href="https://hossainahamedshovon.github.io/dotzxy.github.io/">
-  <meta property="og:url" content="https://hossainahamedshovon.github.io/dotzxy.github.io/">
-  <meta name="description" content="Hossain Ahamed Shovon explores the intersection of civil engineering, AI, and technology through learning and practical experiments.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Hossain Ahamed Shovon — Engineering × Technology">
-  <meta property="og:description" content="Civil Engineering · AI · Technology · Practical Innovation">
-  <meta name="twitter:card" content="summary">
-  <title>Hossain Ahamed Shovon — Engineering × Technology</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131c2e'/%3E%3Cpath d='M17 15v34M47 15v34M17 32h30' stroke='%237ce7d2' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f8fafc;
-      --surface: rgba(255,255,255,.82);
-      --ink: #111827;
-      --muted: #596579;
-      --line: #e5eaf1;
-      --accent: #087f73;
-      --accent-2: #2563eb;
-      --soft: #eef5f5;
-      --max: 1160px;
-      --shadow: 0 24px 70px rgba(21,35,58,.08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0; color: var(--ink); background:
-        radial-gradient(ellipse at 85% 8%, rgba(8,127,115,.09), transparent 28rem),
-        radial-gradient(ellipse at 8% 32%, rgba(37,99,235,.06), transparent 25rem), var(--bg);
-      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-      line-height: 1.7; -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #0d9488; outline-offset: 4px; }
-    .skip { position: absolute; left: 12px; top: -60px; z-index: 99; padding: 10px 14px; background: var(--ink); color: white; border-radius: 8px; }
-    .skip:focus { top: 12px; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(229,234,241,.8); background: rgba(248,250,252,.78); backdrop-filter: blur(18px); }
-    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 700 1rem "Space Grotesk", sans-serif; letter-spacing: -.04em; }
-    .mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; color: #a7f3e7; background: #142238; font: 700 1rem "Space Grotesk",sans-serif; }
-    .navlinks { display: flex; align-items: center; flex-wrap: wrap; gap: 27px; }
-    .navlinks a { color: var(--muted); text-decoration: none; font-size: .87rem; font-weight: 600; transition: color .2s ease; }
-    .navlinks a:hover { color: var(--accent); }
-    .nav-cta { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: white; }
-    .hero { min-height: 680px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 60px; padding-block: 95px 110px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .eyebrow:before { content: ""; width: 25px; height: 1px; background: currentColor; }
-    h1,h2,h3,p { margin-top: 0; }
-    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; }
-    h1 { max-width: 760px; margin: 23px 0; font-size: clamp(3.25rem, 7vw, 6.7rem); line-height: .98; letter-spacing: -.075em; font-weight: 700; }
-    h1 .gradient { color: transparent; background: linear-gradient(100deg, #087f73 5%, #2563eb 95%); background-clip: text; -webkit-background-clip: text; }
-    .lead { max-width: 640px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(17,24,39,.1); }
-    .btn.primary { color: white; border-color: #142238; background: #142238; }
-    .btn.secondary { background: rgba(255,255,255,.7); }
-    .hero-visual { position: relative; min-height: 420px; display: grid; place-items: center; }
-    .orb { position: absolute; width: min(390px, 85vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 4%, #e7f4f2 22%, #dce9f7 55%, #c6d9ed 100%); box-shadow: inset -25px -30px 70px rgba(26,69,107,.1), 0 35px 90px rgba(45,91,130,.14); }
-    .orb:before,.orb:after { content: ""; position: absolute; inset: 12%; border: 1px solid rgba(8,127,115,.22); border-radius: 50%; transform: rotate(-28deg) scaleY(.35); }
-    .orb:after { inset: 1%; transform: rotate(48deg) scaleY(.35); border-color: rgba(37,99,235,.2); }
-    .orbit-card { position: absolute; z-index: 2; padding: 15px 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: rgba(255,255,255,.8); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
-    .orbit-card strong { display: block; font: 700 .94rem "Space Grotesk",sans-serif; }
-    .orbit-card span { color: var(--muted); font-size: .76rem; }
-    .card-one { top: 48px; right: 0; }
-    .card-two { bottom: 70px; left: 0; }
-    .card-three { bottom: 4px; right: 20px; }
-    .orbit-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 9px; color: var(--accent); background: #e4f5f1; font-weight: 800; }
-    section { padding: 100px 0; border-top: 1px solid rgba(229,234,241,.9); }
-    .section-head { display: grid; grid-template-columns: 210px 1fr; gap: 40px; margin-bottom: 42px; }
-    .section-index { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    h2 { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.08; letter-spacing: -.065em; }
-    .section-copy { max-width: 700px; margin: 17px 0 0; color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
-    .panel { padding: 30px; border: 1px solid rgba(229,234,241,.95); border-radius: 22px; background: var(--surface); box-shadow: 0 12px 35px rgba(21,35,58,.035); }
-    .panel p:last-child { margin-bottom: 0; }
-    .principles { display: grid; gap: 18px; }
-    .principle { display: flex; gap: 13px; align-items: flex-start; }
-    .dot { flex: 0 0 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #e3f3f0; }
-    .principle strong { display: block; font: 600 1rem "Space Grotesk",sans-serif; }
-    .principle span { color: var(--muted); font-size: .88rem; }
-    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .interest { min-height: 220px; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(246,250,252,.85)); transition: transform .22s ease, box-shadow .22s ease; }
-    .interest:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .interest .number { color: var(--accent); font: 700 .8rem "Space Grotesk",sans-serif; }
-    .interest h3 { margin: 25px 0 9px; font-size: 1.25rem; letter-spacing: -.035em; }
-    .interest p { margin: 0; color: var(--muted); font-size: .91rem; }
-    .project { position: relative; overflow: hidden; padding: clamp(26px,5vw,48px); border: 1px solid #dce8e8; border-radius: 24px; background: linear-gradient(120deg, #fff 0%, #f1f8f7 100%); }
-    .project:after { content: "SV"; position: absolute; right: 20px; bottom: -65px; color: rgba(8,127,115,.055); font: 700 clamp(9rem,20vw,17rem) "Space Grotesk",sans-serif; letter-spacing: -.1em; pointer-events: none; }
-    .project-content { position: relative; z-index: 1; max-width: 760px; }
-    .project-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .status { padding: 6px 11px; border: 1px solid #bde5dc; border-radius: 999px; color: #087f73; background: #eaf8f4; font-size: .74rem; font-weight: 700; }
-    .project h3 { margin: 0 0 12px; font-size: clamp(1.8rem,4vw,2.6rem); letter-spacing: -.06em; }
-    .project p { color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .tags span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: #475569; background: rgba(255,255,255,.75); font-size: .76rem; font-weight: 600; }
-    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .edu { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.72); }
-    .edu .eyebrow { margin-bottom: 14px; }
-    .edu h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .edu p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .contact { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px,5vw,52px); border-radius: 24px; color: white; background: #142238; box-shadow: 0 25px 70px rgba(20,34,56,.16); }
-    .contact h2 { max-width: 620px; }
-    .contact p { max-width: 620px; margin: 16px 0 0; color: #c5d0df; }
-    .contact .eyebrow { color: #7ce7d2; }
-    .contact .btn { flex-shrink: 0; color: #142238; border-color: white; background: white; }
-    footer { padding: 30px 0 42px; color: var(--muted); font-size: .82rem; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .footer-inner a { color: var(--ink); text-decoration-color: #a7b2c2; text-underline-offset: 4px; }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 75px; }
-      .hero-visual { min-height: 360px; }
-      .orb { width: 320px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .section-head { grid-template-columns: 1fr; gap: 14px; }
-    }
-    @media (max-width: 650px) {
-      .wrap { width: min(100% - 34px, var(--max)); }
-      nav { min-height: 68px; align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 11px; }
-      .navlinks { width: 100%; gap: 16px; }
-      .navlinks a { font-size: .78rem; }
-      .nav-cta { display: none; }
-      .hero { min-height: 0; padding: 68px 0 75px; }
-      h1 { font-size: clamp(3.1rem, 15vw, 5rem); }
-      .hero-visual { min-height: 300px; }
-      .orb { width: 260px; }
-      .card-one { top: 20px; right: -2px; }
-      .card-two { bottom: 45px; left: -4px; }
-      .card-three { bottom: 0; right: 0; }
-      .orbit-card { padding: 11px 13px; }
-      section { padding: 72px 0; }
-      .cards,.education { grid-template-columns: 1fr; }
-      .interest { min-height: 0; }
-      .contact,.footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Hossain Ahamed Shovon",
-    "url": "https://hossainahamedshovon.github.io/dotzxy.github.io/",
-    "sameAs": ["https://github.com/hossainahamedshovon"],
-    "description": "Civil Engineering student exploring AI, technology, and practical innovation."
-  }
-  </script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="Hossain Ahamed Shovon — Civil Engineering is my primary professional focus; AI, technology and innovation are supporting interests.">
+<meta name="robots" content="index,follow">
+<title>Hossain Ahamed Shovon | Civil Engineering | Hossain Ahamed Shovon</title>
+<link rel="canonical" href="https://hossainahamedshovon.github.io/">
+<meta property="og:title" content="Hossain Ahamed Shovon | Civil Engineering | Hossain Ahamed Shovon">
+<meta property="og:description" content="Civil Engineering · AI & Technology · Innovation">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hossain Ahamed Shovon","url":"https://hossainahamedshovon.github.io/","description":"Civil Engineering student with supporting interests in AI, technology and innovation.","sameAs":["https://github.com/hossainahamedshovon"]}</script>
+<style>
+:root{--bg:#070b16;--panel:#101a2b;--line:#26344a;--txt:#edf4ff;--muted:#9aaac2;--cyan:#68f0df;--blue:#78a9ff;--max:1160px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#20355b88,transparent 32rem),radial-gradient(ellipse at 5% 30%,#0e514b55,transparent 30rem),var(--bg);color:var(--txt);font:15px/1.8 Manrope,sans-serif}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}a{color:inherit;text-decoration:none}.mono,.eyebrow,.idx{font-family:"DM Mono",monospace}.top{position:sticky;top:0;z-index:5;background:#070b16cc;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 13px "Space Grotesk";letter-spacing:.8px;display:flex;align-items:center;gap:11px;line-height:1.12}.brandname{display:flex;flex-direction:column;gap:4px}.brandname .surname{font-size:11px;letter-spacing:2.2px;color:var(--cyan)}.brand .brandmark{color:var(--cyan);display:inline-grid;place-items:center;width:38px;height:34px;position:relative;margin-right:5px;font:700 13px "Space Grotesk";letter-spacing:-1px;border-left:2px solid var(--cyan);border-right:2px solid var(--blue);clip-path:polygon(0 0,78% 0,100% 24%,100% 100%,20% 100%,0 76%);background:linear-gradient(135deg,#68f0df18,#78a9ff0b)}.brand .brandmark:before{content:"";position:absolute;left:5px;right:5px;top:5px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);transform-origin:left}.brand .brandmark:after{content:"";position:absolute;width:5px;height:5px;right:4px;bottom:4px;background:var(--cyan);box-shadow:0 0 8px #68f0df88}.brand .brandname{color:var(--txt)}@keyframes frameShift{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 0 #68f0df00)}50%{transform:translateY(-2px);filter:drop-shadow(0 0 9px #68f0df66)}}@keyframes scanLine{0%,100%{transform:scaleX(.35);opacity:.45}50%{transform:scaleX(1);opacity:1}}@keyframes nodePulse{0%,100%{opacity:.45}50%{opacity:1;box-shadow:0 0 16px var(--cyan)}}.links{display:flex;gap:25px}.links a{font-size:11px;color:var(--muted);font-weight:700}.links a:hover{color:var(--cyan)}.pill,.btn{display:inline-flex;padding:10px 16px;border:1px solid #34515c;border-radius:99px;font-size:11px;font-weight:800}.pill{color:var(--cyan)}.hero{min-height:690px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:90px 0}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}.eyebrow:before{content:"";display:inline-block;width:18px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:9px}h1,h2,h3{font-family:"Space Grotesk";line-height:1.06}h1{font-size:clamp(50px,7vw,86px);letter-spacing:-4px;margin:25px 0}h1 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),#a7c6ff);color:transparent;background-clip:text}.lead{max-width:600px;color:var(--muted);font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.primary{background:var(--cyan);color:#06121b;border-color:var(--cyan)}.btn.ghost{background:#ffffff08}.visual{height:490px;position:relative;display:grid;place-items:center;isolation:isolate}.hero-bg{position:absolute;inset:-65px -80px;z-index:-1;overflow:hidden;pointer-events:none;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);background-image:linear-gradient(#68f0df09 1px,transparent 1px),linear-gradient(90deg,#68f0df09 1px,transparent 1px);background-size:42px 42px;animation:gridDrift 60s linear infinite}.hero-bg:before{content:"";position:absolute;inset:12% 8%;border:1px solid #68f0df12;border-radius:28px;opacity:.55}.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,#68f0df0c 49%,transparent 56%);transform:translateX(-100%);animation:wideScan 18s ease-in-out infinite}.blueprint{position:absolute;inset:0;width:100%;height:100%;opacity:.65}.blueprint path,.blueprint line,.blueprint polyline{fill:none;stroke:#55d9e8;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:7 8;animation:dashFlow 18s linear infinite}.blueprint .solid{stroke:#8bcaff;stroke-dasharray:none;opacity:.55}.particle-wave{position:absolute;left:-8%;right:-8%;bottom:8%;height:54px;background:radial-gradient(circle,#68f0df 1px,transparent 1.6px);background-size:22px 22px;opacity:.13;transform:skewY(-3deg);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);animation:waveDrift 18s ease-in-out infinite alternate}.orb{width:300px;height:300px;border:1px solid #68f0df38;border-radius:28px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1b2c40,#101a2b 68%,#0a111e);box-shadow:0 18px 55px #0005,inset 0 0 35px #78a9ff0b;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:14px;border:1px solid #68f0df22;border-radius:20px;pointer-events:none}.orb:after{inset:25px;border-color:#78a9ff18;border-radius:14px}.orb b{font:700 0 "Space Grotesk";color:var(--cyan)}.monogram{width:230px;height:190px;overflow:visible;filter:drop-shadow(0 0 12px #68f0df33)}.monogram .hshape{fill:none;stroke:#dcecff;stroke-width:15;stroke-linecap:square;stroke-linejoin:bevel}.monogram .sroad{fill:none;stroke:#68f0df;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}.monogram .slane{fill:none;stroke:#071321;stroke-width:2.4;stroke-dasharray:7 8;stroke-linecap:round}.monogram .node{fill:#68f0df;filter:drop-shadow(0 0 5px #68f0df)}@keyframes gridDrift{to{background-position:42px 42px}}@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes wideScan{0%,25%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}@keyframes dashFlow{to{stroke-dashoffset:-240}}@keyframes waveDrift{to{transform:translateY(-5px) skewY(2deg);opacity:.20}}@keyframes logoGlow{50%{box-shadow:0 0 90px #68f0df38,inset 0 0 55px #78a9ff30}}.float{position:absolute;background:#101a2beF;border:1px solid var(--line);padding:13px 16px;border-radius:12px;box-shadow:0 15px 40px #0006}.float b{display:block;font:600 12px "Space Grotesk"}.float small{color:var(--muted);font:9px "DM Mono"}.f1{top:45px;right:0}.f2{left:0;top:190px}.f3{right:5px;bottom:45px}section{padding:90px 0;border-top:1px solid var(--line)}.head{display:grid;grid-template-columns:190px 1fr;gap:35px;margin-bottom:38px}.idx{color:var(--cyan);font-size:10px;letter-spacing:1px;padding-top:7px}h2{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;margin:0}.sub{color:var(--muted);max-width:690px;font-size:13px;margin-top:13px}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel,.tile,.project,.edu{background:linear-gradient(145deg,#111d30,#0b1220);border:1px solid var(--line);border-radius:18px;padding:26px}.panel{color:#bdcbe0;font-size:13px}.panel p:last-child{margin-bottom:0}.principles{display:grid;gap:15px}.principle b{display:block;color:var(--txt)}.principle small{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile{min-height:210px;transition:.2s}.tile:hover{transform:translateY(-5px);border-color:#68f0df88}.tile .idx{font:10px "DM Mono"}.tile h3{font-size:20px;margin:26px 0 8px}.tile p,.project p,.edu p{color:var(--muted);font-size:12px}.project{padding:40px;position:relative;overflow:hidden;background:radial-gradient(circle at 90% 10%,#68f0df18,transparent 22rem),#101a2b}.status{font:10px "DM Mono";color:var(--cyan);border:1px solid #68f0df55;border-radius:99px;padding:6px 10px}.project h3{font-size:34px;margin:22px 0 8px}.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{font:9px "DM Mono";padding:6px 9px;border:1px solid var(--line);border-radius:99px;color:#c4d2e6}.edus{display:grid;grid-template-columns:1fr 1fr;gap:15px}.edu small{color:var(--cyan);font:10px "DM Mono"}.edu h3{font-size:17px}.contact{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:38px;border:1px solid #68f0df55;border-radius:20px;background:linear-gradient(110deg,#68f0df14,#78a9ff12)}.contact h2{margin:10px 0}.contact p{color:var(--muted);font-size:13px;max-width:560px}.foot{padding:28px 0;color:#71829d;font:10px "DM Mono";display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--cyan)}#scrollProgress{position:fixed;top:0;left:0;height:2px;width:0;z-index:30;background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px #68f0df88;pointer-events:none}.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.in-view{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none!important}.hero-bg,.hero-bg:after,.blueprint path,.blueprint line,.blueprint polyline,.particle-wave{animation:none!important}}@media(max-width:820px){.hero{grid-template-columns:1fr;padding:70px 0}.visual{height:390px}.grid2{grid-template-columns:1fr}.head{grid-template-columns:1fr;gap:10px}}@media(max-width:620px){.wrap{width:calc(100% - 32px)}nav{height:auto;padding:14px 0;align-items:flex-start;flex-direction:column}.links{gap:16px;overflow:auto;width:100%}.links a{font-size:10px}.pill{display:none}.hero{padding:58px 0}.visual{height:320px}.orb{width:220px;height:220px}.monogram{width:180px;height:150px}.hero-bg{inset:-35px -20px}.f1{top:8px}.f2{top:120px}.f3{bottom:10px}.float{padding:9px 11px}.tiles,.edus{grid-template-columns:1fr}.tile{min-height:0}.contact{align-items:flex-start;flex-direction:column;padding:25px}section{padding:68px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* HAS structural identity — portfolio preview */
+.brand .brandmark{width:42px;height:36px;letter-spacing:-1.2px;font-size:12px;border:1px solid #68f0df88;clip-path:polygon(12% 0,88% 0,100% 22%,100% 78%,88% 100%,12% 100%,0 78%,0 22%);}
+.brand .brandmark:before,.brand .brandmark:after{display:none}.brand .brandmark{animation:brandBoxPulse 4.5s ease-in-out infinite}.brand .brandmark:before{display:block;left:6px;right:6px;top:7px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:brandScan 3.2s ease-in-out infinite}.brand .brandmark:after{display:block;width:4px;height:4px;right:5px;bottom:5px;background:var(--cyan);box-shadow:0 0 9px #68f0df;animation:brandNode 2.8s ease-in-out infinite}@keyframes brandBoxPulse{0%,100%{border-color:#68f0df66;box-shadow:0 0 0 #68f0df00}50%{border-color:#68f0dfcc;box-shadow:0 0 13px #68f0df25}}@keyframes brandScan{0%,100%{transform:translateX(-3px);opacity:.35}50%{transform:translateX(3px);opacity:1}}@keyframes brandNode{0%,100%{opacity:.45}50%{opacity:1;box-shadow:0 0 13px #68f0df}}
+.hero-emblem{width:100%;max-width:590px;position:relative;display:grid;place-items:center}
+.hero-emblem img{width:100%;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 20px 36px #0009);mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)}
+.emblem-caption{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:-10px;font:700 10px "DM Mono",monospace;letter-spacing:2px;color:var(--muted)}
+.emblem-caption span:first-child{color:var(--cyan);font-size:13px}
+.primary-focus{border-color:#68f0df88;background:linear-gradient(145deg,#143044,#0b1524);}
+.primary-focus h3{color:var(--cyan)}
+@media(max-width:820px){.hero-emblem{max-width:560px;margin:auto}.visual{height:auto;min-height:300px}}
+@media(max-width:620px){.hero-emblem{max-width:100%}.emblem-caption{font-size:8px;letter-spacing:1.3px}}
+
+/* Animated HAS engineering motion graphic — no static hero artwork */
+.visual{height:560px;min-width:0;overflow:visible}
+.engineering-scene{position:relative;width:100%;max-width:650px;isolation:isolate}
+.engineering-scene:before{content:"";position:absolute;inset:8% 5% 18%;background:radial-gradient(ellipse,#1a496055,transparent 68%);filter:blur(22px);z-index:-1;animation:sceneBreath 7s ease-in-out infinite alternate}
+.engineering-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 30px #0008)}
+.has-shadow{font:800 166px "Space Grotesk",sans-serif;letter-spacing:-13px;fill:#071321;stroke:#071321;stroke-width:24;paint-order:stroke;transform:translateY(9px)}
+.has-face{font:800 166px "Space Grotesk",sans-serif;letter-spacing:-13px;fill:url(#steel);stroke:#dffaff;stroke-width:2;paint-order:stroke;filter:drop-shadow(0 0 13px #68f0df44)}
+.has-beam{fill:none;stroke:url(#cyanSteel);stroke-width:7;stroke-linecap:square;filter:url(#cyanGlow)}
+.has-highlight{fill:none;stroke:#fff;stroke-opacity:.48;stroke-width:1.5;stroke-dasharray:14 9;animation:blueprintDraw 8s linear infinite}
+.crane-boom{transform-origin:385px 78px;animation:craneSwing 9s ease-in-out infinite alternate}
+.crane-hook{animation:hookLift 5s ease-in-out infinite}
+.tower-left .build-rise{stroke-dasharray:150;stroke-dashoffset:150;animation:buildUp 7s ease-in-out infinite}
+.tower-right .window-lights{animation:windowPulse 4.5s ease-in-out infinite}
+.bridge{stroke-dasharray:9 5;animation:bridgeFlow 12s linear infinite}
+.lift{animation:materialLift 6s ease-in-out infinite}
+.draft-lines{animation:draftMove 28s linear infinite}
+.draw-line{stroke-dasharray:160;stroke-dashoffset:160;animation:blueprintDraw 8s ease-in-out infinite}
+.scene-caption{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:-9px;text-align:center}
+.scene-name{font:700 clamp(10px,1.35vw,13px) "Space Grotesk",sans-serif;letter-spacing:2.2px;color:#edf4ff}
+.scene-role{font:700 11px "DM Mono",monospace;letter-spacing:4px;color:var(--cyan)}
+.scene-sub{font:9px "DM Mono",monospace;letter-spacing:2px;color:#9aaac2}.scene-sub i{font-style:normal;color:var(--cyan);padding:0 5px}
+.scene-coordinates{display:flex;justify-content:space-between;margin:15px 6% 0;color:#68839d;font-size:8px;letter-spacing:1px}
+@keyframes craneSwing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes hookLift{0%,100%{transform:translateY(0)}50%{transform:translateY(25px)}}
+@keyframes buildUp{0%,12%{stroke-dashoffset:150;opacity:.2}55%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.5}}
+@keyframes windowPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes bridgeFlow{to{stroke-dashoffset:-280}}
+@keyframes materialLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+@keyframes draftMove{to{transform:translateX(12px)}}
+@keyframes blueprintDraw{0%,10%{stroke-dashoffset:160}65%,100%{stroke-dashoffset:0}}
+@keyframes sceneBreath{to{opacity:.55;transform:scale(1.05)}}
+@media(max-width:820px){.visual{height:auto;min-height:0}.engineering-scene{max-width:620px;margin:auto}}
+@media(max-width:620px){.engineering-scene{width:100%}.scene-name{letter-spacing:1.3px}.scene-role{font-size:9px;letter-spacing:3px}.scene-sub{font-size:7px;letter-spacing:1.2px}.scene-coordinates{font-size:7px;margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.engineering-scene:before,.crane-boom,.crane-hook,.tower-left .build-rise,.tower-right .window-lights,.bridge,.lift,.draft-lines,.draw-line,.has-highlight{animation:none!important}.tower-left .build-rise{stroke-dashoffset:0}}
+
+
+/* Refinement: high-rise inside HAS, concrete mixer + site crew, scroll scaling */
+.engineering-scene{--has-scroll-scale:1;}
+.has-mark{transform-box:fill-box;transform-origin:center;transform:scale(var(--has-scroll-scale));transition:transform .12s linear;}
+.has-face{fill:#d9e8f5;fill-opacity:.20;stroke:#eaf8ff;stroke-width:2.2;}
+.has-inner-building{opacity:.96;}
+.mixer-truck{transform-origin:115px 376px;animation:truckIdle 3.8s ease-in-out infinite;}
+.mixer-drum{transform-origin:105px 360px;animation:drumTurn 5s linear infinite;}
+.worker{transform-box:fill-box;transform-origin:center bottom;animation:workerMove 2.4s ease-in-out infinite;}
+.worker.worker-two{animation-delay:.7s;}
+.worker.worker-three{animation-delay:1.1s;}
+.shovel-tool{transform-origin:211px 378px;animation:shovelWork 2.8s ease-in-out infinite;}
+.concrete-pour{stroke-dasharray:5 6;animation:concreteFlow 2.6s linear infinite;}
+.site-dust{animation:dustFloat 4s ease-in-out infinite alternate;}
+@keyframes truckIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes drumTurn{to{transform:rotate(360deg)}}
+@keyframes workerMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes shovelWork{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes concreteFlow{to{stroke-dashoffset:-44}}
+@keyframes dustFloat{to{opacity:.18;transform:translate(4px,-5px)}}
+@media(prefers-reduced-motion:reduce){.has-mark,.mixer-truck,.mixer-drum,.worker,.shovel-tool,.concrete-pour,.site-dust{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Hossain Ahamed Shovon home"><span class="mark" aria-hidden="true">S.</span><span>Hossain Ahamed Shovon</span></a>
-      <div class="navlinks">
-        <a href="#about">About</a>
-        <a href="#focus">Focus</a>
-        <a href="#projects">Projects</a>
-        <a href="#journey">Journey</a>
-        <a class="nav-cta" href="#contact">Connect ↗</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main">
-    <div class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">Civil Engineering · AI · Technology</div>
-        <h1>Engineering ideas.<br><span class="gradient">Technology forward.</span></h1>
-        <p class="lead">I’m Hossain Ahamed Shovon — a Civil Engineering student exploring how engineering, artificial intelligence, and emerging technologies can connect to solve practical problems.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
-          <a class="btn secondary" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-label="Abstract illustration representing engineering and technology">
-        <div class="orb" aria-hidden="true"></div>
-        <div class="orbit-card card-one"><span class="orbit-icon">⌘</span><strong>AI & Software</strong><span>Exploring possibilities</span></div>
-        <div class="orbit-card card-two"><span class="orbit-icon">⌂</span><strong>Civil Engineering</strong><span>Built environment</span></div>
-        <div class="orbit-card card-three"><span class="orbit-icon">↗</span><strong>Practical Ideas</strong><span>Learn · Build · Improve</span></div>
-      </div>
-    </div>
-
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-index">01 / About</div>
-          <div><h2>Curiosity with a<br>practical direction.</h2><p class="section-copy">I am studying for a Diploma in Civil Engineering at UCEP Polytechnic Institute of Science and Technology. Alongside my formal studies, I explore AI, software development, and digital tools through hands-on learning and early-stage experiments.</p></div>
-        </div>
-        <div class="about-grid">
-          <article class="panel">
-            <p>I’m interested in the space where physical infrastructure and digital technology meet — from construction methods and engineering design to intelligent tools and useful software workflows.</p>
-            <p>My approach is to keep learning, test ideas in manageable steps, and document both progress and limitations honestly. This portfolio is a record of that journey.</p>
-          </article>
-          <aside class="panel principles" aria-label="Working principles">
-            <div class="principle"><span class="dot"></span><div><strong>Learn with intent</strong><span>Build fundamentals before chasing complexity.</span></div></div>
-            <div class="principle"><span class="dot"></span><div><strong>Experiment responsibly</strong><span>Make claims that match what has actually been tested.</span></div></div>
-            <div class="principle"><span class="dot"></span><div><strong>Document the process</strong><span>Make work understandable, repeatable, and improvable.</span></div></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="focus">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-index">02 / Focus areas</div>
-          <div><h2>Three connected<br>fields of exploration.</h2><p class="section-copy">These areas shape what I study, what I build, and the problems I want to understand better.</p></div>
-        </div>
-        <div class="cards">
-          <article class="interest"><span class="number">01 — ENGINEERING</span><h3>Civil & Construction</h3><p>Engineering fundamentals, construction technology, CAD, materials, and the built environment.</p></article>
-          <article class="interest"><span class="number">02 — TECHNOLOGY</span><h3>AI & Software</h3><p>Artificial intelligence, Python, APIs, web technologies, speech interfaces, and automation.</p></article>
-          <article class="interest"><span class="number">03 — INNOVATION</span><h3>Practical Solutions</h3><p>Connecting disciplines and testing thoughtful digital workflows for real-world use cases.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-index">03 / Project lab</div>
-          <div><h2>Ideas becoming<br>experiments.</h2><p class="section-copy">A transparent look at work in progress. Project status reflects the current stage, not a claim of completion.</p></div>
-        </div>
-        <article class="project">
-          <div class="project-content">
-            <div class="project-meta"><span class="eyebrow">Featured experiment</span><span class="status">In development</span></div>
-            <h3>StoryVision AI</h3>
-            <p>An experimental bilingual storytelling assistant concept. It explores a workflow that listens to spoken narration, analyzes the transcript, extracts meaningful keywords, and helps discover relevant historical or contextual visual references.</p>
-            <p><strong>Development direction:</strong> voice input → transcript → text analysis → keyword extraction → visual discovery.</p>
-            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Speech Recognition</span><span>Bangla & English</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="journey">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-index">04 / Journey</div>
-          <div><h2>Grounded in learning.<br>Open to what’s next.</h2><p class="section-copy">A combination of formal education and independent technical exploration.</p></div>
-        </div>
-        <div class="education">
-          <article class="edu"><div class="eyebrow">Formal education</div><h3>Diploma in Civil Engineering</h3><p>UCEP Polytechnic Institute of Science and Technology, Dhaka.</p></article>
-          <article class="edu"><div class="eyebrow">Independent learning</div><h3>Technology & digital building</h3><p>Exploring AI applications, Python, web development, APIs, automation, and construction technology.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact">
-          <div><div class="eyebrow">05 / Connect</div><h2>Let’s explore useful ideas.</h2><p>Interested in civil engineering, AI, technology, or practical project experiments? Find my public work and follow along on GitHub.</p></div>
-          <a class="btn" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year">2026</span> Hossain Ahamed Shovon</span>
-      <span>Built around curiosity, clarity, and continuous learning · <a href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
-    </div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<div id="scrollProgress" aria-hidden="true"></div><header class="top"><nav class="wrap"><a class="brand" href="#home"><span class="brandmark" aria-hidden="true">HAS</span><span class="brandname"><span>HOSSAIN AHAMED</span><span class="surname">SHOVON</span></span></a><div class="links"><a href="#about">ABOUT</a><a href="#focus">FOCUS</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a></div><a class="pill" href="#contact">CONNECT ↗</a></nav></header>
+<main>
+<div class="wrap hero" id="home"><div><div class="eyebrow">PERSONAL BRAND / DIGITAL PORTFOLIO</div><h1>Civil Engineering.<br><em>Built for tomorrow.</em></h1><p class="lead">I’m <b>Hossain Ahamed Shovon</b> — a Civil Engineering student focused on the built environment, construction and infrastructure. AI, technology and innovation are supporting interests that help me explore better ways to solve practical problems.</p><div class="actions"><a class="btn primary" href="#projects">EXPLORE MY WORK ↗</a><a class="btn ghost" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener">GITHUB PROFILE ↗</a></div></div><div class="visual" id="heroVisual"><div class="hero-bg" aria-hidden="true"></div><div class="engineering-scene" aria-label="Animated civil engineering scene with a structural HAS monogram, bridge, high-rise buildings and tower crane">
+<svg class="engineering-svg" viewBox="0 0 620 470" role="img" aria-labelledby="sceneTitle sceneDesc">
+<title id="sceneTitle">HAS Civil Engineering animated emblem</title><desc id="sceneDesc">A structural HAS monogram framed by animated high-rise construction, a tower crane and a cable-stayed bridge.</desc>
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fbff"/><stop offset=".48" stop-color="#9fb8ce"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
+ <linearGradient id="cyanSteel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2a91ad"/><stop offset=".5" stop-color="#72f5e4"/><stop offset="1" stop-color="#2789b5"/></linearGradient>
+ <filter id="cyanGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="microGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#64dfe8" stroke-opacity=".12" stroke-width=".7"/></pattern>
+ <clipPath id="hasLetterClip"><text x="310" y="282" text-anchor="middle" class="has-face" style="stroke:none;fill:#fff">HAS</text></clipPath>
+ <linearGradient id="buildingGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16334a"/><stop offset=".48" stop-color="#4c829c"/><stop offset="1" stop-color="#0b1b2c"/></linearGradient>
+</defs>
+<!-- blueprint field -->
+<rect x="12" y="18" width="596" height="420" rx="18" fill="url(#microGrid)" opacity=".45"/>
+<g class="draft-lines" fill="none" stroke="#63dce8" stroke-width="1" stroke-dasharray="5 7" opacity=".55"><path d="M28 390H590M54 80V420M566 54V420"/><path d="M80 414L540 414"/></g>
+<!-- left high-rise under construction -->
+<g class="tower tower-left" fill="none" stroke="#8fc6df" stroke-width="2">
+ <path d="M65 322V178L83 164L151 164L169 178V322M65 208H169M65 244H169M65 280H169M83 164V322M117 164V322M151 164V322"/>
+ <path d="M65 178L169 178M83 164L65 178M151 164L169 178" stroke="#6df0e3"/>
+ <path class="build-rise" d="M83 164V118H151V164M83 118H151M100 118V164M134 118V164" stroke="#68f0df"/>
+ <path d="M76 193H91M110 193H125M144 193H158M76 229H91M110 229H125M144 229H158M76 265H91M110 265H125M144 265H158" stroke="#68f0df" opacity=".65"/>
+</g>
+<!-- right high-rise -->
+<g class="tower tower-right" fill="none" stroke="#9cc8e4" stroke-width="2">
+ <path d="M458 322V139L478 121H548L565 139V322M458 174H565M458 210H565M458 246H565M458 282H565M478 121V322M513 121V322M548 121V322"/>
+ <path d="M478 121V92H548V121M478 92H548M495 92V121M530 92V121" stroke="#68f0df"/>
+ <path class="window-lights" d="M468 153H474M488 153H504M523 153H539M554 153H559M468 189H474M488 189H504M523 189H539M554 189H559M468 225H474M488 225H504M523 225H539M554 225H559M468 261H474M488 261H504M523 261H539M554 261H559" stroke="#68f0df" stroke-width="4"/>
+</g>
+<!-- crane mast and animated boom -->
+<g class="crane" fill="none" stroke="#f2bd67" stroke-width="2.2" stroke-linejoin="round">
+ <path d="M385 292V76M372 292H398M378 292L385 76L392 292M377 110H393M379 150H391M381 190H389M383 230H387"/>
+ <g class="crane-boom"><path d="M385 78L245 78L232 88H385L526 88L514 78H385ZM245 78L258 88M278 78L291 88M311 78L324 88M344 78L357 88M414 88L427 78M449 88L462 78M484 88L497 78"/><path d="M385 78L366 88M405 78L424 88"/></g>
+ <g class="crane-hook"><path d="M490 88V145M483 145H497M490 145V163Q490 174 501 174Q508 174 508 167"/><path d="M477 145H503L498 166H482Z" fill="#f2bd67" fill-opacity=".16"/></g>
+</g>
+<!-- bridge across foreground -->
+<g class="bridge" fill="none" stroke="#72cce1" stroke-width="2">
+ <path d="M18 356Q150 330 300 356T602 350" stroke="#68f0df" stroke-width="4"/>
+ <path d="M88 349V305M88 305L28 350M88 305L146 347M532 350V300M532 300L468 350M532 300L590 347" stroke-width="1.3"/>
+ <path d="M88 305L110 350M88 305L132 350M532 300L490 350M532 300L552 350" stroke-dasharray="3 4" opacity=".8"/>
+ <path d="M20 365H600" stroke="#68f0df" stroke-opacity=".35"/>
+</g>
+<!-- monumental structural letterform with a high-rise visible inside the letters -->
+<g class="has-mark">
+ <text x="310" y="290" text-anchor="middle" class="has-shadow">HAS</text>
+ <g class="has-inner-building" clip-path="url(#hasLetterClip)">
+  <rect x="120" y="100" width="380" height="205" fill="#0b2031"/>
+  <!-- layered high-rise towers seen through the letterforms -->
+  <path d="M180 290V166L204 145H258L276 166V290Z" fill="url(#buildingGlass)" stroke="#a8e9f3" stroke-width="2"/>
+  <path d="M278 290V122L303 94H365L390 122V290Z" fill="url(#buildingGlass)" stroke="#d5f7ff" stroke-width="2.4"/>
+  <path d="M390 290V155L410 135H463L482 155V290Z" fill="url(#buildingGlass)" stroke="#83ddeb" stroke-width="2"/>
+  <g stroke="#9cecf4" stroke-opacity=".82" stroke-width="1.4" fill="none">
+   <path d="M180 183H276M180 208H276M180 233H276M180 258H276M204 145V290M230 145V290M256 145V290"/>
+   <path d="M278 151H390M278 179H390M278 207H390M278 235H390M278 263H390M303 94V290M333 94V290M363 94V290"/>
+   <path d="M390 178H482M390 204H482M390 230H482M390 256H482M410 135V290M436 135V290M462 135V290"/>
+  </g>
+  <g fill="#b8f8f4" opacity=".9">
+   <path d="M188 190h9v10h-9zM214 190h9v10h-9zM240 190h9v10h-9zM286 159h11v11h-11zM316 159h11v11h-11zM346 159h11v11h-11zM286 215h11v11h-11zM316 215h11v11h-11zM346 215h11v11h-11zM400 185h9v10h-9zM426 185h9v10h-9zM452 185h9v10h-9z"/>
+  </g>
+  <path d="M300 94L333 66L366 94M333 66V42M320 66H346" stroke="#d7f8ff" stroke-width="2" fill="none"/>
+  <path d="M150 290H500" stroke="#68f0df" stroke-width="4"/>
+ </g>
+ <text x="310" y="282" text-anchor="middle" class="has-face">HAS</text>
+ <path class="has-beam" d="M178 303H442M210 302V316M410 302V316"/>
+ <path class="has-highlight" d="M202 181L202 276M310 112L310 278M418 181L418 276"/>
+</g>
+<!-- concrete mixer truck, pouring concrete and construction crew -->
+<g class="site-dust" fill="#8ed9e7" opacity=".38"><circle cx="52" cy="392" r="2"/><circle cx="65" cy="382" r="1.5"/><circle cx="540" cy="388" r="2"/><circle cx="555" cy="378" r="1.4"/></g>
+<g class="mixer-truck" stroke-linejoin="round">
+ <path d="M38 369H123L143 382H158V394H34V380Z" fill="#d5e5ef" stroke="#8ed9e7" stroke-width="1.8"/>
+ <path d="M38 369V354H77L91 369Z" fill="#19364b" stroke="#9eeaf2" stroke-width="1.6"/>
+ <path d="M45 357H70L80 368H45Z" fill="#68c8df" fill-opacity=".65"/>
+ <g class="mixer-drum"><ellipse cx="108" cy="361" rx="25" ry="12" transform="rotate(22 108 361)" fill="#f2bd67" stroke="#ffe1a8" stroke-width="2"/><path d="M87 352Q107 343 129 358Q115 376 92 369Z" fill="#c78c3c" stroke="#ffe1a8" stroke-width="1.4"/><path d="M94 350L119 369M101 347L126 365" stroke="#fff0c9" stroke-opacity=".7" stroke-width="2"/></g>
+ <path d="M126 366L145 379L152 379" fill="none" stroke="#f2bd67" stroke-width="3"/>
+ <path class="concrete-pour" d="M151 380Q163 385 169 395" fill="none" stroke="#d7dce0" stroke-width="4"/>
+ <circle cx="60" cy="394" r="8" fill="#071321" stroke="#b8d4e4" stroke-width="2"/><circle cx="60" cy="394" r="3" fill="#68f0df"/>
+ <circle cx="132" cy="394" r="8" fill="#071321" stroke="#b8d4e4" stroke-width="2"/><circle cx="132" cy="394" r="3" fill="#68f0df"/>
+ <path d="M34 382H158" stroke="#68f0df" stroke-width="2"/>
+</g>
+<!-- site workers: hard hats, safety vests and moving tools -->
+<g class="worker" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="205" cy="367" r="5" fill="#f0c79a"/><path d="M199 365Q205 356 211 365" fill="#f2bd67" stroke="#f2bd67" stroke-width="2"/>
+ <path d="M199 374L211 374L214 389H196Z" fill="#f2bd67" stroke="#ffe0a0" stroke-width="1.2"/><path d="M205 375V388" stroke="#fff4d7" stroke-width="2"/>
+ <path d="M199 388L196 399M211 388L215 399" stroke="#d9e9f3" stroke-width="3"/><path d="M198 379L188 386" stroke="#f0c79a" stroke-width="3"/>
+ <g class="shovel-tool"><path d="M211 378L224 397" stroke="#c8d8e5" stroke-width="2.8"/><path d="M220 393L231 401L226 407L216 399Z" fill="#9fb6c8" stroke="#e5f4ff" stroke-width="1.2"/><path d="M211 378L207 375" stroke="#f0c79a" stroke-width="3"/></g>
+</g>
+<g class="worker worker-two" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="247" cy="371" r="4.5" fill="#e8bd95"/><path d="M242 369Q247 361 252 369" fill="#f2bd67" stroke="#f2bd67" stroke-width="2"/>
+ <path d="M241 377L253 377L255 390H239Z" fill="#68b9a7" stroke="#b8fff0" stroke-width="1.1"/><path d="M244 390L242 399M252 390L255 399" stroke="#d9e9f3" stroke-width="3"/>
+ <path d="M241 381L233 388M253 381L261 386" stroke="#e8bd95" stroke-width="3"/>
+</g>
+<g class="worker worker-three" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="285" cy="372" r="4.5" fill="#e8bd95"/><path d="M280 370Q285 362 290 370" fill="#f2bd67" stroke="#f2bd67" stroke-width="2"/>
+ <path d="M279 378L291 378L293 390H277Z" fill="#e9a84e" stroke="#ffe0a0" stroke-width="1.1"/><path d="M281 390L279 399M290 390L293 399" stroke="#d9e9f3" stroke-width="3"/>
+ <path d="M280 382L273 388M291 382L298 387" stroke="#e8bd95" stroke-width="3"/>
+</g>
+<!-- moving construction lift and technical callouts -->
+<g class="lift" fill="none" stroke="#68f0df" stroke-width="2" filter="url(#cyanGlow)"><path d="M185 342V314M177 314H193M179 342H191"/><rect x="174" y="342" width="22" height="9" rx="1" fill="#68f0df" fill-opacity=".22"/></g>
+<g class="callouts" fill="#9bb6ca" font-family="DM Mono,monospace" font-size="9"><text x="28" y="48">STRUCTURAL SYSTEM / HAS-01</text><text x="465" y="414">CIVIL / 2026</text></g>
+<path class="draw-line" d="M28 58H172M450 426H592" fill="none" stroke="#68f0df" stroke-width="1"/>
+</svg>
+<div class="scene-caption"><span class="scene-name">HOSSAIN AHAMED SHOVON</span><span class="scene-role">CIVIL ENGINEERING</span><span class="scene-sub">AI &amp; TECHNOLOGY <i>•</i> INNOVATION</span></div>
+<div class="scene-coordinates mono">23°48′N&nbsp; 90°24′E <span>STRUCTURE IN MOTION</span></div>
+</div></div></div>
+<section id="about"><div class="wrap"><div class="head"><div class="idx">01 — ABOUT ME</div><div><h2>Curiosity is the<br>starting point.</h2><p class="sub">A learner at the intersection of the built environment and digital innovation.</p></div></div><div class="grid2"><article class="panel"><p>I am pursuing a Diploma in Civil Engineering at <b>UCEP Polytechnic Institute of Science and Technology, Dhaka</b>. Alongside my studies, I explore artificial intelligence, software development, digital tools and new approaches to practical engineering challenges.</p><p>This portfolio is a transparent record of my learning and experiments. I value strong fundamentals, honest project status and steady improvement over exaggerated claims.</p></article><aside class="panel principles"><div class="principle"><b>↗ &nbsp; Learn with purpose</b><small>Build strong foundations and understand the why.</small></div><div class="principle"><b>⌘ &nbsp; Experiment thoughtfully</b><small>Turn concepts into small, testable steps.</small></div><div class="principle"><b>◎ &nbsp; Build with integrity</b><small>Show what works, what is in progress, and what comes next.</small></div></aside></div></div></section>
+<section id="focus"><div class="wrap"><div class="head"><div class="idx">02 — FOCUS AREAS</div><div><h2>One core discipline.<br>New possibilities.</h2><p class="sub">Civil Engineering is my primary focus. AI, technology and innovation support how I learn, experiment and think about the future.</p></div></div><div class="tiles"><article class="tile primary-focus"><div class="idx">01 / PRIMARY FOCUS</div><h3>Civil Engineering</h3><p>Construction, structural systems, infrastructure, materials, CAD and the built environment.</p></article><article class="tile"><div class="idx">02 / SUPPORTING INTEREST</div><h3>AI & Technology</h3><p>Exploring AI tools, software, Python, APIs and digital workflows that can support practical work.</p></article><article class="tile"><div class="idx">03 / SUPPORTING INTEREST</div><h3>Innovation</h3><p>Curiosity-led experiments and useful ideas connected to engineering and everyday challenges.</p></article></div></div></section>
+<section id="projects"><div class="wrap"><div class="head"><div class="idx">03 — PROJECT LAB</div><div><h2>Ideas in motion.</h2><p class="sub">Selected experiments and work in progress. Status labels reflect the current stage honestly.</p></div></div><article class="project"><span class="status">● IN DEVELOPMENT</span><h3>StoryVision AI</h3><p>An experimental bilingual storytelling assistant concept. It explores how spoken narration can be transcribed, analyzed and converted into meaningful keywords to help discover relevant historical and contextual visual references.</p><p><b>Exploration flow:</b> voice input → transcript → language analysis → keyword extraction → visual discovery.</p><div class="tags"><span>PYTHON</span><span>FASTAPI</span><span>REACT</span><span>SPEECH RECOGNITION</span><span>BANGLA / ENGLISH</span></div></article></div></section>
+<section id="journey"><div class="wrap"><div class="head"><div class="idx">04 — THE JOURNEY</div><div><h2>Grounded in learning.<br>Open to possibility.</h2><p class="sub">Formal education paired with independent, hands-on exploration.</p></div></div><div class="edus"><article class="edu"><small>FORMAL EDUCATION</small><h3>Diploma in Civil Engineering</h3><p>UCEP Polytechnic Institute of Science and Technology · Dhaka, Bangladesh</p></article><article class="edu"><small>INDEPENDENT LEARNING</small><h3>AI, Software & Digital Tools</h3><p>Exploring Python, web development, APIs, automation, AI applications and construction technology.</p></article></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">05 — OPEN TO CONNECTION</div><h2>Let’s build better ideas.</h2><p>Interested in Civil Engineering, AI, technology or thoughtful experiments? Explore my public work and follow the learning journey.</p></div><a class="btn primary" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener">CONNECT ON GITHUB ↗</a></div></div></section>
+</main><footer class="wrap foot"><span>© <span id="year">2026</span> HOSSAIN AHAMED SHOVON</span><span>DESIGNED FOR CURIOSITY · BUILT FOR WHAT’S NEXT</span><a href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener">GITHUB ↗</a></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target);}
+}),{threshold:.13});
+document.querySelectorAll('section .head,section .panel,section .tile,section .project,section .edu,section .contact').forEach((el,i)=>{
+  el.classList.add('reveal');el.style.transitionDelay=(i%3)*90+'ms';revealObserver.observe(el);
+});
+const progress=document.getElementById('scrollProgress');
+const heroVisual=document.getElementById('heroVisual');
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    if(!reduceMotion&&heroVisual&&window.scrollY<window.innerHeight*1.2){
+      const y=window.scrollY;
+      heroVisual.style.transform='translate3d(0,'+(y*.10)+'px,0)';
+      const scene=heroVisual.querySelector('.engineering-scene');
+      if(scene){scene.style.transform='translate3d(0,'+(y*.025)+'px,0)';const growth=1+Math.min(y/900,.24);scene.style.setProperty('--has-scroll-scale',growth.toFixed(3));}
+    } else if(heroVisual){
+      const scene=heroVisual.querySelector('.engineering-scene');if(scene)scene.style.setProperty('--has-scroll-scale','1.24');
+    }
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body></html>
