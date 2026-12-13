@@ -1,1 +1,282 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://hossainahamedshovon.github.io/dotzxy.github.io/">
+  <meta property="og:url" content="https://hossainahamedshovon.github.io/dotzxy.github.io/">
+  <meta name="description" content="Hossain Ahamed Shovon explores the intersection of civil engineering, AI, and technology through learning and practical experiments.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hossain Ahamed Shovon — Engineering × Technology">
+  <meta property="og:description" content="Civil Engineering · AI · Technology · Practical Innovation">
+  <meta name="twitter:card" content="summary">
+  <title>Hossain Ahamed Shovon — Engineering × Technology</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131c2e'/%3E%3Cpath d='M17 15v34M47 15v34M17 32h30' stroke='%237ce7d2' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: rgba(255,255,255,.82);
+      --ink: #111827;
+      --muted: #596579;
+      --line: #e5eaf1;
+      --accent: #087f73;
+      --accent-2: #2563eb;
+      --soft: #eef5f5;
+      --max: 1160px;
+      --shadow: 0 24px 70px rgba(21,35,58,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(ellipse at 85% 8%, rgba(8,127,115,.09), transparent 28rem),
+        radial-gradient(ellipse at 8% 32%, rgba(37,99,235,.06), transparent 25rem), var(--bg);
+      font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #0d9488; outline-offset: 4px; }
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 99; padding: 10px 14px; background: var(--ink); color: white; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(229,234,241,.8); background: rgba(248,250,252,.78); backdrop-filter: blur(18px); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 700 1rem "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+    .mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; color: #a7f3e7; background: #142238; font: 700 1rem "Space Grotesk",sans-serif; }
+    .navlinks { display: flex; align-items: center; flex-wrap: wrap; gap: 27px; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-size: .87rem; font-weight: 600; transition: color .2s ease; }
+    .navlinks a:hover { color: var(--accent); }
+    .nav-cta { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: white; }
+    .hero { min-height: 680px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 60px; padding-block: 95px 110px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 { max-width: 760px; margin: 23px 0; font-size: clamp(3.25rem, 7vw, 6.7rem); line-height: .98; letter-spacing: -.075em; font-weight: 700; }
+    h1 .gradient { color: transparent; background: linear-gradient(100deg, #087f73 5%, #2563eb 95%); background-clip: text; -webkit-background-clip: text; }
+    .lead { max-width: 640px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(17,24,39,.1); }
+    .btn.primary { color: white; border-color: #142238; background: #142238; }
+    .btn.secondary { background: rgba(255,255,255,.7); }
+    .hero-visual { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .orb { position: absolute; width: min(390px, 85vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 4%, #e7f4f2 22%, #dce9f7 55%, #c6d9ed 100%); box-shadow: inset -25px -30px 70px rgba(26,69,107,.1), 0 35px 90px rgba(45,91,130,.14); }
+    .orb:before,.orb:after { content: ""; position: absolute; inset: 12%; border: 1px solid rgba(8,127,115,.22); border-radius: 50%; transform: rotate(-28deg) scaleY(.35); }
+    .orb:after { inset: 1%; transform: rotate(48deg) scaleY(.35); border-color: rgba(37,99,235,.2); }
+    .orbit-card { position: absolute; z-index: 2; padding: 15px 18px; border: 1px solid rgba(255,255,255,.9); border-radius: 16px; background: rgba(255,255,255,.8); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+    .orbit-card strong { display: block; font: 700 .94rem "Space Grotesk",sans-serif; }
+    .orbit-card span { color: var(--muted); font-size: .76rem; }
+    .card-one { top: 48px; right: 0; }
+    .card-two { bottom: 70px; left: 0; }
+    .card-three { bottom: 4px; right: 20px; }
+    .orbit-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 9px; color: var(--accent); background: #e4f5f1; font-weight: 800; }
+    section { padding: 100px 0; border-top: 1px solid rgba(229,234,241,.9); }
+    .section-head { display: grid; grid-template-columns: 210px 1fr; gap: 40px; margin-bottom: 42px; }
+    .section-index { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.08; letter-spacing: -.065em; }
+    .section-copy { max-width: 700px; margin: 17px 0 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
+    .panel { padding: 30px; border: 1px solid rgba(229,234,241,.95); border-radius: 22px; background: var(--surface); box-shadow: 0 12px 35px rgba(21,35,58,.035); }
+    .panel p:last-child { margin-bottom: 0; }
+    .principles { display: grid; gap: 18px; }
+    .principle { display: flex; gap: 13px; align-items: flex-start; }
+    .dot { flex: 0 0 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #e3f3f0; }
+    .principle strong { display: block; font: 600 1rem "Space Grotesk",sans-serif; }
+    .principle span { color: var(--muted); font-size: .88rem; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .interest { min-height: 220px; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(246,250,252,.85)); transition: transform .22s ease, box-shadow .22s ease; }
+    .interest:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .interest .number { color: var(--accent); font: 700 .8rem "Space Grotesk",sans-serif; }
+    .interest h3 { margin: 25px 0 9px; font-size: 1.25rem; letter-spacing: -.035em; }
+    .interest p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .project { position: relative; overflow: hidden; padding: clamp(26px,5vw,48px); border: 1px solid #dce8e8; border-radius: 24px; background: linear-gradient(120deg, #fff 0%, #f1f8f7 100%); }
+    .project:after { content: "SV"; position: absolute; right: 20px; bottom: -65px; color: rgba(8,127,115,.055); font: 700 clamp(9rem,20vw,17rem) "Space Grotesk",sans-serif; letter-spacing: -.1em; pointer-events: none; }
+    .project-content { position: relative; z-index: 1; max-width: 760px; }
+    .project-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .status { padding: 6px 11px; border: 1px solid #bde5dc; border-radius: 999px; color: #087f73; background: #eaf8f4; font-size: .74rem; font-weight: 700; }
+    .project h3 { margin: 0 0 12px; font-size: clamp(1.8rem,4vw,2.6rem); letter-spacing: -.06em; }
+    .project p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tags span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: #475569; background: rgba(255,255,255,.75); font-size: .76rem; font-weight: 600; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.72); }
+    .edu .eyebrow { margin-bottom: 14px; }
+    .edu h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .edu p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .contact { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px,5vw,52px); border-radius: 24px; color: white; background: #142238; box-shadow: 0 25px 70px rgba(20,34,56,.16); }
+    .contact h2 { max-width: 620px; }
+    .contact p { max-width: 620px; margin: 16px 0 0; color: #c5d0df; }
+    .contact .eyebrow { color: #7ce7d2; }
+    .contact .btn { flex-shrink: 0; color: #142238; border-color: white; background: white; }
+    footer { padding: 30px 0 42px; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-inner a { color: var(--ink); text-decoration-color: #a7b2c2; text-underline-offset: 4px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 75px; }
+      .hero-visual { min-height: 360px; }
+      .orb { width: 320px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      nav { min-height: 68px; align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 11px; }
+      .navlinks { width: 100%; gap: 16px; }
+      .navlinks a { font-size: .78rem; }
+      .nav-cta { display: none; }
+      .hero { min-height: 0; padding: 68px 0 75px; }
+      h1 { font-size: clamp(3.1rem, 15vw, 5rem); }
+      .hero-visual { min-height: 300px; }
+      .orb { width: 260px; }
+      .card-one { top: 20px; right: -2px; }
+      .card-two { bottom: 45px; left: -4px; }
+      .card-three { bottom: 0; right: 0; }
+      .orbit-card { padding: 11px 13px; }
+      section { padding: 72px 0; }
+      .cards,.education { grid-template-columns: 1fr; }
+      .interest { min-height: 0; }
+      .contact,.footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hossain Ahamed Shovon",
+    "url": "https://hossainahamedshovon.github.io/dotzxy.github.io/",
+    "sameAs": ["https://github.com/hossainahamedshovon"],
+    "description": "Civil Engineering student exploring AI, technology, and practical innovation."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Hossain Ahamed Shovon home"><span class="mark" aria-hidden="true">S.</span><span>Hossain Ahamed Shovon</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a class="nav-cta" href="#contact">Connect ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Civil Engineering · AI · Technology</div>
+        <h1>Engineering ideas.<br><span class="gradient">Technology forward.</span></h1>
+        <p class="lead">I’m Hossain Ahamed Shovon — a Civil Engineering student exploring how engineering, artificial intelligence, and emerging technologies can connect to solve practical problems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract illustration representing engineering and technology">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="orbit-card card-one"><span class="orbit-icon">⌘</span><strong>AI & Software</strong><span>Exploring possibilities</span></div>
+        <div class="orbit-card card-two"><span class="orbit-icon">⌂</span><strong>Civil Engineering</strong><span>Built environment</span></div>
+        <div class="orbit-card card-three"><span class="orbit-icon">↗</span><strong>Practical Ideas</strong><span>Learn · Build · Improve</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">01 / About</div>
+          <div><h2>Curiosity with a<br>practical direction.</h2><p class="section-copy">I am studying for a Diploma in Civil Engineering at UCEP Polytechnic Institute of Science and Technology. Alongside my formal studies, I explore AI, software development, and digital tools through hands-on learning and early-stage experiments.</p></div>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <p>I’m interested in the space where physical infrastructure and digital technology meet — from construction methods and engineering design to intelligent tools and useful software workflows.</p>
+            <p>My approach is to keep learning, test ideas in manageable steps, and document both progress and limitations honestly. This portfolio is a record of that journey.</p>
+          </article>
+          <aside class="panel principles" aria-label="Working principles">
+            <div class="principle"><span class="dot"></span><div><strong>Learn with intent</strong><span>Build fundamentals before chasing complexity.</span></div></div>
+            <div class="principle"><span class="dot"></span><div><strong>Experiment responsibly</strong><span>Make claims that match what has actually been tested.</span></div></div>
+            <div class="principle"><span class="dot"></span><div><strong>Document the process</strong><span>Make work understandable, repeatable, and improvable.</span></div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">02 / Focus areas</div>
+          <div><h2>Three connected<br>fields of exploration.</h2><p class="section-copy">These areas shape what I study, what I build, and the problems I want to understand better.</p></div>
+        </div>
+        <div class="cards">
+          <article class="interest"><span class="number">01 — ENGINEERING</span><h3>Civil & Construction</h3><p>Engineering fundamentals, construction technology, CAD, materials, and the built environment.</p></article>
+          <article class="interest"><span class="number">02 — TECHNOLOGY</span><h3>AI & Software</h3><p>Artificial intelligence, Python, APIs, web technologies, speech interfaces, and automation.</p></article>
+          <article class="interest"><span class="number">03 — INNOVATION</span><h3>Practical Solutions</h3><p>Connecting disciplines and testing thoughtful digital workflows for real-world use cases.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">03 / Project lab</div>
+          <div><h2>Ideas becoming<br>experiments.</h2><p class="section-copy">A transparent look at work in progress. Project status reflects the current stage, not a claim of completion.</p></div>
+        </div>
+        <article class="project">
+          <div class="project-content">
+            <div class="project-meta"><span class="eyebrow">Featured experiment</span><span class="status">In development</span></div>
+            <h3>StoryVision AI</h3>
+            <p>An experimental bilingual storytelling assistant concept. It explores a workflow that listens to spoken narration, analyzes the transcript, extracts meaningful keywords, and helps discover relevant historical or contextual visual references.</p>
+            <p><strong>Development direction:</strong> voice input → transcript → text analysis → keyword extraction → visual discovery.</p>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Speech Recognition</span><span>Bangla & English</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-index">04 / Journey</div>
+          <div><h2>Grounded in learning.<br>Open to what’s next.</h2><p class="section-copy">A combination of formal education and independent technical exploration.</p></div>
+        </div>
+        <div class="education">
+          <article class="edu"><div class="eyebrow">Formal education</div><h3>Diploma in Civil Engineering</h3><p>UCEP Polytechnic Institute of Science and Technology, Dhaka.</p></article>
+          <article class="edu"><div class="eyebrow">Independent learning</div><h3>Technology & digital building</h3><p>Exploring AI applications, Python, web development, APIs, automation, and construction technology.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">05 / Connect</div><h2>Let’s explore useful ideas.</h2><p>Interested in civil engineering, AI, technology, or practical project experiments? Find my public work and follow along on GitHub.</p></div>
+          <a class="btn" href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Hossain Ahamed Shovon</span>
+      <span>Built around curiosity, clarity, and continuous learning · <a href="https://github.com/hossainahamedshovon" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
