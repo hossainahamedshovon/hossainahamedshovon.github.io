@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Portfolio of Hossain Ahamed Shovon — Civil Engineering student exploring AI, technology and practical innovation.">
+  <title>Hossain Ahamed Shovon | Engineering × Technology</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17191c;
+      --muted: #687078;
+      --line: #e8eaec;
+      --soft: #f7f8f8;
+      --accent: #176b62;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(232,234,236,.85);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; font-weight: 750; letter-spacing: -.04em; font-size: 1.05rem; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 25px; }
+    .navlinks a { text-decoration: none; color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover, .text-link:hover { color: var(--accent); }
+    .hero { padding: 112px 0 104px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: 22px 0 20px; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .99; letter-spacing: -.075em; font-weight: 760; }
+    h1 span { color: #858d91; }
+    .intro { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 19px; border: 1px solid var(--ink); border-radius: 5px; text-decoration: none; font-size: .9rem; font-weight: 650; }
+    .button.primary { background: var(--ink); color: white; }
+    .button.secondary { border-color: var(--line); }
+    .button:hover { transform: translateY(-1px); }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 190px 1fr; gap: 30px; margin-bottom: 38px; }
+    .section-kicker { color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.1; }
+    .body-copy { max-width: 690px; color: var(--muted); font-size: 1.02rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tile { min-height: 178px; padding: 24px; background: var(--soft); border: 1px solid #f0f1f1; border-radius: 7px; }
+    .tile small { color: var(--accent); font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .tile h3 { margin: 15px 0 8px; font-size: 1.15rem; letter-spacing: -.025em; }
+    .tile p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .project { padding: 30px; border: 1px solid var(--line); border-radius: 8px; }
+    .project-top { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .status { color: var(--accent); background: #edf5f3; padding: 5px 10px; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+    .project h3 { margin: 8px 0; font-size: 1.55rem; letter-spacing: -.04em; }
+    .project p { max-width: 760px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tags span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; color: #555e63; font-size: .78rem; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .edu-card { padding: 25px 0; border-top: 1px solid var(--line); }
+    .edu-card h3 { margin: 0 0 7px; font-size: 1.1rem; }
+    .edu-card p { margin: 0; color: var(--muted); }
+    .contact { padding: 44px; background: var(--soft); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact h2 { max-width: 580px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .text-link { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      nav { min-height: 64px; align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      .navlinks { gap: 16px; }
+      .navlinks a { font-size: .8rem; }
+      .hero { padding: 82px 0 75px; }
+      section { padding: 62px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .grid, .education { grid-template-columns: 1fr; }
+      .contact, .project-top, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .contact { padding: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">SHOVON<span style="color:var(--accent)">.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="eyebrow">Civil Engineering · AI · Technology</div>
+      <h1>Building ideas<br><span>into reality.</span></h1>
+      <p class="intro">I’m Hossain Ahamed Shovon — a Civil Engineering student exploring how engineering, artificial intelligence and emerging technologies can come together to solve practical problems.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="button secondary" href="https://github.com/dotzxy" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">01 / About</div>
+          <div>
+            <h2>Curious by nature.<br>Focused on useful ideas.</h2>
+            <p class="body-copy">I’m studying for a Diploma in Civil Engineering at UCEP Polytechnic Institute of Science and Technology. Alongside my studies, I’m learning about AI, software development and digital tools — with a focus on turning ideas into practical experiments.</p>
+            <p class="body-copy">I believe meaningful innovation happens when technical knowledge meets curiosity, thoughtful design and a willingness to keep learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">02 / Exploration</div>
+          <div>
+            <h2>Where my interests meet.</h2>
+            <p class="body-copy">Three connected areas shape what I’m learning and the kinds of problems I want to explore.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="tile">
+            <small>01 — Engineering</small>
+            <h3>Civil & Construction</h3>
+            <p>Building fundamentals, construction technology, CAD and better ways to approach real-world engineering challenges.</p>
+          </article>
+          <article class="tile">
+            <small>02 — Technology</small>
+            <h3>AI & Software</h3>
+            <p>Exploring artificial intelligence, Python, web technologies, APIs and automation through hands-on learning.</p>
+          </article>
+          <article class="tile">
+            <small>03 — Innovation</small>
+            <h3>Practical Solutions</h3>
+            <p>Connecting ideas across disciplines and experimenting with digital workflows that can make useful tasks easier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">03 / Selected work</div>
+          <div>
+            <h2>Ideas in progress.</h2>
+            <p class="body-copy">A look at an early-stage project I’m exploring. I’ll share more as the work develops.</p>
+          </div>
+        </div>
+        <article class="project">
+          <div class="project-top">
+            <div class="eyebrow">Experimental project</div>
+            <span class="status">In development</span>
+          </div>
+          <h3>StoryVision AI</h3>
+          <p>A concept for a bilingual storytelling assistant that listens to spoken narration, analyzes the transcript and helps discover relevant historical or contextual visual references. The current work is focused on the early application workflow and transcript analysis.</p>
+          <div class="tags">
+            <span>Python</span><span>FastAPI</span><span>React</span><span>Speech Recognition</span><span>Bengali & English</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">04 / Education & growth</div>
+          <div>
+            <h2>Learning is the foundation.</h2>
+            <p class="body-copy">My current journey combines formal engineering education with independent exploration of technology.</p>
+          </div>
+        </div>
+        <div class="education">
+          <div class="edu-card">
+            <h3>Diploma in Civil Engineering</h3>
+            <p>UCEP Polytechnic Institute of Science and Technology, Dhaka</p>
+          </div>
+          <div class="edu-card">
+            <h3>Continuous learning</h3>
+            <p>AI applications, Python, web development, automation and construction technology.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">05 / Get in touch</div>
+            <h2>Have an idea worth exploring?</h2>
+            <p class="body-copy">I’m open to connecting with people interested in civil engineering, AI and practical technology projects.</p>
+          </div>
+          <a class="button primary" href="https://github.com/dotzxy" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Hossain Ahamed Shovon</span>
+      <span>Rangpur, Bangladesh · <a class="text-link" href="https://github.com/dotzxy" target="_blank" rel="noopener noreferrer">@dotzxy</a></span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
